@@ -1,0 +1,61 @@
+{
+  "checks": [
+    "Search shortcut, debounce, result count, Escape clear",
+    "No horizontal overflow at desktop, tablet, 390px and 320px",
+    "Mobile drawer traps focus, Escape closes, focus returns",
+    "Editor focus trap, inert background, save failure preserves content, unsaved confirmation",
+    "Load error and retry recovery; truthful skeleton loading",
+    "Reduced-motion editor has no spatial slide"
+  ],
+  "lightContrast": [
+    {
+      "fg": "--text",
+      "bg": "--canvas",
+      "ratio": 14.593618924508368
+    },
+    {
+      "fg": "--muted",
+      "bg": "--canvas",
+      "ratio": 5.091228399366939
+    },
+    {
+      "fg": "--muted",
+      "bg": "--sidebar",
+      "ratio": 4.699280615688507
+    },
+    {
+      "fg": "--on-accent",
+      "bg": "--accent",
+      "ratio": 6.606056546501843
+    },
+    {
+      "fg": "--selected-text",
+      "bg": "--selected",
+      "ratio": 6.858707448349942
+    }
+  ],
+  "darkContrast": [
+    {
+      "fg": "--text",
+      "bg": "--canvas",
+      "ratio": 14.878378288826168
+    },
+    {
+      "fg": "--muted",
+      "bg": "--canvas",
+      "ratio": 7.653972824710035
+    },
+    {
+      "fg": "--muted",
+      "bg": "--surface",
+      "ratio": 7.03846160250369
+    },
+    {
+      "fg": "--on-accent",
+      "bg": "--accent",
+      "ratio": 8.571187757302361
+    }
+  ],
+  "pageErrors": [],
+  "fixtureData": "Synthetic, intercepted in the browser only. No database writes."
+}
