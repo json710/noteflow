@@ -1,0 +1,14 @@
+services:
+  noteflow:
+    build: .
+    ports:
+      - '3000:3000'
+    environment:
+      DATABASE_PATH: /app/data/notes.db
+      NODE_ENV: production
+      PORT: 3000
+    volumes:
+      - noteflow-data:/app/data
+    restart: unless-stopped
+volumes:
+  noteflow-data:
