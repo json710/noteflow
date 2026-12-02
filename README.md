@@ -1,106 +1,199 @@
 # NoteFlow
 
-A modern and intuitive note management system built with Vue 3, Express, and SQLite. Capture, organize, search, and revisit notes in a responsive workspace.
+A focused note-taking workspace built with Vue 3, Express, and SQLite. Capture ideas, organize notes, and find them again in a responsive light or dark interface.
 
-> **Shared public demo:** There is no authentication. Anyone who can access the application can read, modify, or delete every note. Do not enter sensitive or personal information.
+[UAT report](docs/UAT_REPORT.md) · [Stability evidence](docs/STABILITY_TEST_REPORT.md) · [Submission review](docs/SUBMISSION_READINESS.md) · [GitHub Actions](https://github.com/json710/noteflow/actions/workflows/ci.yml)
+
+> **Shared demo, not private storage.** There is no authentication. Anyone with access can read, modify, or delete all notes. Do not enter sensitive information.
 
 ## Features
 
-- Create, read, edit, and permanently delete notes with confirmation and unsaved-change warnings.
-- Search titles and content, filter by category or favorites, and sort by date or title.
-- Dashboard counts from SQLite; grid and list views; light and dark themes with saved preferences.
-- Accessible labels, keyboard navigation, dialogs, loading and error states, and notifications.
+- Create, read, edit, and delete plain-text notes.
+- Five categories: Personal, Work, Study, Ideas, and Uncategorized.
+- Favorites, title/content search, category filters, and five sort orders.
+- Grid and list views; live database counts in the sidebar.
+- Light and dark themes, with theme and layout preferences saved locally.
+- Focused editor with word count, explicit saves, validation, and unsaved-change warnings.
+- Keyboard shortcuts: **Ctrl/Cmd+K** to search, **Ctrl/Cmd+S** to save; Escape closes dialogs or clears focused search.
+- Delete confirmation, loading/empty/error states, retry actions, and notifications.
+- Responsive navigation, labeled controls, focus management, and reduced-motion support.
 
-## Stack and architecture
+## Screenshots
 
-Vue 3 Composition API, Vite, Tailwind CSS, Lucide icons, Node.js, Express, and better-sqlite3. The browser sends relative `/api` requests to Express; Express validates input and uses prepared statements to read and write SQLite. In production Express serves the built client as well. The only browser-stored data is the theme and view preference.
+Actual browser captures of the submitted UI. All notes shown are synthetic examples supplied only to an isolated browser context; screenshots contain no user notes and do not imply preloaded database content.
 
-The `notes` table has an auto-incrementing integer ID, required title, content, category, Boolean favorite flag stored as 0/1, and UTC creation and update timestamps. Indexes support category filtering and update ordering. The database is created at startup; no example notes are inserted automatically.
+### Light mode
 
-## Getting started
+![NoteFlow light-mode workspace](docs/screenshots/light.png)
 
-Use Node.js 22 LTS and npm. From the project root:
+### Dark mode
+
+![NoteFlow dark-mode workspace](docs/screenshots/dark.png)
+
+### Writing and mobile
+
+![NoteFlow focused editor](docs/screenshots/editor.png)
+
+<img src="docs/screenshots/mobile.png" alt="NoteFlow mobile workspace at 390 pixels wide" width="390">
+
+## Technology stack
+
+| Layer | Technology |
+| --- | --- |
+| Frontend | Vue 3 Composition API, Vite 6, Tailwind CSS 3, Lucide icons |
+| Backend | Node.js, Express 4 |
+| Persistence | SQLite via better-sqlite3; prepared statements, WAL, busy timeout |
+| Request protection | Helmet, input validation, configurable CORS, API rate limiting |
+| Verification | Vitest, Supertest, ESLint, Playwright-driven browser UAT |
+| Automation | npm workspaces; GitHub Actions on push and pull request |
+
+## Architecture
+
+The Vue client calls a centralized fetch wrapper using relative `/api` URLs. Express validates requests and reads/writes SQLite with parameterized statements. Development uses Vite's proxy to port 3000; production uses one Express server for both API routes and the built frontend.
+
+```text
+Browser / Vue → /api → Express validation → prepared SQL → SQLite file
+                    ↳ production static assets from client/dist
+```
+
+The database is created automatically at startup. Notes include ID, title, content, category, favorite status, and UTC creation/update timestamps. Indexes support category and update ordering. Only theme and view preferences use local storage; notes live in SQLite. See [architecture notes](docs/architecture.md).
+
+## Installation and local use
+
+Prerequisites: Git, **Node.js 22**, and npm. Node 22 is the version selected by CI and the Docker image; local browser UAT was run on Node 24. A native build toolchain may be needed if better-sqlite3 cannot use a prebuilt binary.
 
 ```sh
-npm install
+git clone https://github.com/json710/noteflow.git
+cd noteflow
+npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite, normally http://localhost:5173. Vite proxies `/api` to port 3000. On Windows PowerShell, use `npm.cmd` if script execution policy blocks `npm`.
+Open the Vite URL, normally **http://localhost:5173**. The API runs on **http://localhost:3000**. On Windows PowerShell, use `npm.cmd` if execution policy blocks `npm`.
+
+### Production build, locally
 
 ```sh
-npm run build       # build client
-npm start           # serve API and built client on port 3000
-npm test            # automated tests
-npm run lint        # ESLint
-npm run seed        # optional: adds one sample note each time
+npm run build
+npm start
 ```
 
-Environment variables can be set in the hosting environment (the application does not automatically load `.env` files):
+Open **http://localhost:3000**. Check **/api/health** for API readiness. These commands run locally; they do not deploy.
+
+### Commands
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start Vite and the API with watch mode |
+| `npm run build` | Build the frontend |
+| `npm start` | Serve the API and built frontend |
+| `npm run lint` | Lint application code; exclude third-party AI skill tooling |
+| `npm test` | Run all 5 backend test cases |
+| `npm run seed` | Add one optional sample note each time; not required |
+
+### Configuration
+
+Set variables in your shell or hosting environment. **The app does not automatically load .env files.** The included [.env.example](.env.example) documents available settings and contains no secrets.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `PORT` | `3000` | HTTP port |
-| `DATABASE_PATH` | `server/data/notes.db` | SQLite file path |
-| `NODE_ENV` | unset | Set to `production` in production |
+| `PORT` | `3000` | Express HTTP port |
+| `DATABASE_PATH` | `server/data/notes.db` | SQLite file location |
+| `NODE_ENV` | unset | Set to `production` when appropriate |
 | `ALLOWED_ORIGINS` | unset | Optional comma-separated cross-origin allowlist |
+
+In development, the existing Vite proxy expects API port 3000. Keep that default unless you also configure the proxy. Back up the database before changing its path; do not commit local database files.
 
 ## API
 
-Responses use `{ success, data, message? }`; errors use `{ success: false, message }`. DELETE returns an empty 204 response. Note bodies accept `title`, `content`, and `category`; favorites accept a Boolean `is_favorite`.
+Successful JSON responses use `{ success: true, data, message? }`; errors use `{ success: false, message }`. DELETE returns an empty 204 response.
 
-| Method | Path | Description |
+| Method | Route | Purpose |
 | --- | --- | --- |
 | GET | `/api/health` | Health check |
-| GET | `/api/notes` | List; optional `search`, `category`, `favorite=true|false`, `sort=updated|newest|oldest|title-asc|title-desc` |
+| GET | `/api/notes` | List/search/filter/sort |
 | GET | `/api/notes/stats` | Counts and category totals |
-| GET | `/api/notes/:id` | Fetch one note |
-| POST | `/api/notes` | Create a note |
-| PUT | `/api/notes/:id` | Replace editable fields |
-| PATCH | `/api/notes/:id/favorite` | Set favorite status |
-| DELETE | `/api/notes/:id` | Delete a note |
+| GET | `/api/notes/:id` | Read one note |
+| POST | `/api/notes` | Create |
+| PUT | `/api/notes/:id` | Replace title/content/category |
+| PATCH | `/api/notes/:id/favorite` | Set Boolean `is_favorite` |
+| DELETE | `/api/notes/:id` | Permanently delete |
 
-Categories are Personal, Work, Study, Ideas, and Uncategorized. Titles are trimmed and required (maximum 120 characters); content is optional (maximum 20,000 characters). Search uses SQLite's built-in case folding, which is primarily ASCII-aware.
+List parameters: `search`, `category`, `favorite=true|false`, and `sort=updated|newest|oldest|title-asc|title-desc`. Titles are trimmed and required (120-character maximum); content is optional (20,000-character maximum). The API limit is 300 requests per minute per client IP.
 
-## Docker
+## Testing and acceptance
+
+**70/70 UAT cases passed**, with distinct provenance:
+
+- **TC-001–TC-062:** manually verified and approved by the project owner on 1 December 2026. This is user attestation, not agent-observed execution.
+- **TC-063–TC-070:** executed through Playwright, real backend restarts, and isolated SQLite databases. Screenshots, API responses, console logs, and row snapshots are attached to the [stability report](docs/STABILITY_TEST_REPORT.md).
+- Stability testing completed 50 create/edit/delete cycles twice. The authoritative run had zero unexpected JavaScript errors, no unintended sentinel-data changes, and median cycle times of 325 ms initially versus 327 ms at the end.
+- The backend suite contains 5 tests covering CRUD, validation, filters/sorts/favorites/statistics, SQL-injection-shaped data, and file persistence.
+
+See [consolidated UAT results](docs/UAT_REPORT.md) for all 70 IDs and evidence distinctions. Run `npm run lint`, `npm test`, and `npm run build` to reproduce the standard checks. [GitHub Actions](https://github.com/json710/noteflow/actions/workflows/ci.yml) runs `npm ci` and those checks on Node 22.
+
+Optional browser evidence scripts are documented in [scripts/README.md](scripts/README.md). They reuse an existing Playwright/Edge installation; Playwright is not a new application dependency.
+
+## Known limitations
+
+- Shared unauthenticated data; no accounts, permissions, or private notebooks.
+- Same-note concurrent edits are last-save-wins; no conflict resolution or live cross-tab synchronization.
+- Explicit save only: no autosave or crash-recoverable draft store. Ambiguous post-write network failures are not covered by idempotency keys.
+- Plain text only; no rich-text editing, attachments, trash, or undo after deletion.
+- SQLite search case folding is primarily ASCII-aware.
+- Backend-outage feedback occurs on the next request; some proxy errors have generic retry text.
+- No complete accessibility certification, cross-browser/device matrix, or long-duration production load test is claimed.
+- Docker build/volume behavior has not been executed in this environment.
+- The assignment requires deployment and a live URL. That requirement remains incomplete because deployment is on hold at the project owner's instruction. See the [requirement checklist](docs/SUBMISSION_READINESS.md).
+
+## Docker and deployment status
+
+A [Dockerfile](Dockerfile) and [Compose configuration](docker-compose.yml) are provided:
 
 ```sh
 docker compose up --build -d
 ```
 
-Visit http://localhost:3000. The named `noteflow-data` volume stores the database. `docker compose down` retains that volume; avoid `down -v` if you want to keep the notes. Docker was unavailable in the implementation environment, so the image and volume persistence still need verification.
+Compose exposes port 3000 and stores SQLite in the `noteflow-data` volume. `docker compose down` retains the volume; `down -v` removes it. These instructions are supplied for reproducibility; Docker was unavailable for verification.
 
-## Railway deployment
-
-1. Push the repository to GitHub and create a Railway project from it.
-2. Use the included Dockerfile as the build configuration and attach a persistent volume mounted at `/app/data`.
-3. Set `DATABASE_PATH=/app/data/notes.db` and `NODE_ENV=production`; Railway supplies `PORT`.
-4. Generate a public domain and check `/api/health` and the application.
-5. Create a non-sensitive test note, redeploy, and confirm it remains. A temporary filesystem is not persistent storage.
-
-## Deployment and GitHub publishing
-
-Deployment and GitHub publishing have not been performed yet; no live URL or screenshots are available. Before publishing, review the files for local data and credentials, create a repository named `noteflow`, add it as `origin`, and push the intended branch.
-
-## Testing and limitations
-
-The API suite uses in-memory SQLite and a temporary file to exercise CRUD, validation, filters, favorites, statistics, SQL injection handling, and persistence. See [testing notes](docs/testing.md) for the actual execution record. GitHub Actions runs npm ci, lint, tests, and build; it has not yet run on GitHub.
-
-Known limitations: this is a shared, unauthenticated application; concurrent edits are last-write-wins; search case folding is limited by SQLite; frontend component and browser accessibility tests and Docker deployment verification remain to be completed. A future improvement would add authentication and per-user data isolation before handling private notes.
-
-## Development process
-
-This implementation was generated by Codex in response to an assessment brief that specified Vue, Express, SQLite, validation, tests, and deployment preparation. Codex produced the API, interface, and project configuration, then ran the commands recorded in [testing notes](docs/testing.md). A human developer has not yet independently reviewed or verified these decisions. Further genuine prompts, developer changes, and verification can be recorded in [the AI development log](docs/ai-development-log.md); do not present unperformed review as completed.
+**Not deployed.** No live URL or successful hosted persistence check is claimed. If hosting is later approved, use persistent storage for SQLite (the container default is `/app/data/notes.db`) and verify persistence across restarts/redeployments.
 
 ## Project layout
 
 ```text
-client/        Vue application and Vite configuration
-server/src/    Express application, SQLite setup, startup, seed
-server/tests/  API tests
-docs/          Testing and development records
-.github/       CI workflow
-Dockerfile     Production container
+client/src/             Vue UI and API client
+client/public/          Static assets
+server/src/             Express API, SQLite setup, startup and seed
+server/tests/           Automated API tests
+docs/                   UAT reports, screenshots and selected evidence
+scripts/                Optional browser UAT and screenshot tools
+.github/workflows/      CI
+.github/skills/         Third-party design tooling, excluded from app linting
 ```
 
-Author: developer information to be added by the repository owner.
+## Development Process
+
+Codex assisted with implementation, refinement, testing, and documentation. The examples below use actual recorded project prompts. Refinements and automated checks were AI-assisted; the human contribution explicitly confirmed by the project owner is manual verification and approval of TC-001–TC-062. We do not attribute AI-authored changes to a human developer.
+
+### 1. Refine the note-taking interface
+
+- **Prompt:** “Transform NoteFlow into a premium, production-quality note-taking application inspired by Linear, Craft, and Notion.” The request also prohibited excessive gradients, shadows, generic purple styling, and unnecessary dependencies.
+- **AI output:** A note-first layout, compact sidebar, focused editor, coordinated light/dark themes, responsive navigation, and keyboard shortcuts.
+- **Modification / verification:** The AI-assisted refinement removed the oversized statistics-card layout, moved counts into navigation, replaced the purple styling with restrained green accents, and added explicit save state and focus management. Browser checks exercised CRUD, theme switching, responsive layouts, failure recovery, and keyboard paths. The owner subsequently confirmed the manual UAT results.
+- **Reason:** Prioritize finding and writing notes over decorative dashboard elements, while retaining all existing API behavior and avoiding new application dependencies.
+
+### 2. Correct CI lint scope without weakening application rules
+
+- **Prompt:** “Exclude third-party AI skill scripts, including `.github/skills/**` and `.impeccable/**`, from application linting where appropriate.”
+- **AI output:** Global ESLint exclusions for those tooling directories; existing application rules retained. Investigation also identified a separate GitHub Actions runtime deprecation warning.
+- **Modification / verification:** Changes were limited to the ignore list and supported Actions versions. Third-party source was not edited, and checks confirmed application JavaScript still enforced `no-unused-vars` and `no-undef` as errors. Lint, backend tests, and the production build were run.
+- **Reason:** Application linting should validate maintained application code, not require modifying bundled third-party design tools. Passing CI must not come from disabling checks.
+
+### 3. Verify stability using executable evidence
+
+- **Prompt:** “Perform the remaining NoteFlow UAT tests for Error Handling and Stability.” The request specified TC-063–TC-070, real browser interactions, backend control, and an isolated test database.
+- **AI output:** A Playwright runner, screenshots, console/API logs, database snapshots, and a detailed stability report.
+- **Modification / verification:** The first run exposed two harness issues: Tailwind's working directory and Windows signal-exit reporting. These were corrected and all eight cases were rerun, including another 50 CRUD cycles. The final run preserved sentinel records, reported zero unexpected JavaScript errors, and measured 325 ms versus 327 ms median cycle times.
+- **Reason:** Protect existing notes and substantiate stability claims with observed behavior rather than source inspection or invented results. [Detailed evidence](docs/STABILITY_TEST_REPORT.md) retains the limitations and explains privacy redactions.
+
+See the [development log](docs/ai-development-log.md), [UAT report](docs/UAT_REPORT.md), and [assignment requirements](docs/ASSIGNMENT_REQUIREMENTS.md) for provenance and scope.

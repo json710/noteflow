@@ -1,0 +1,474 @@
+{
+  "runId": "2026-12-01T11-23-00-245Z",
+  "databasePath": "<ISOLATED_TEST_DIR>\\stability.db",
+  "backendUrl": "http://127.0.0.1:53446",
+  "frontendUrl": "http://127.0.0.1:53447",
+  "node": "v24.13.1",
+  "browser": "158.0.4370.45",
+  "cases": [
+    {
+      "id": "TC-063",
+      "status": "PASS",
+      "actual": {
+        "message": "Your notes couldn’t load\n\nSomething went wrong. Please try again.\n\nTry again",
+        "frontendResponsive": true,
+        "backendExited": true,
+        "exitCode": null,
+        "signalCode": "SIGTERM",
+        "noteCountInDatabase": 1
+      },
+      "durationMs": 77
+    },
+    {
+      "id": "TC-064",
+      "status": "PASS",
+      "actual": {
+        "reloadSucceeded": true,
+        "createdAfterRestart": 2,
+        "existingContentPreserved": true
+      },
+      "durationMs": 701
+    },
+    {
+      "id": "TC-065",
+      "status": "PASS",
+      "actual": {
+        "titlePreserved": true,
+        "contentPreserved": true,
+        "failedSaveRows": 0,
+        "retryRows": 1,
+        "retryStatus": 201
+      },
+      "durationMs": 328
+    },
+    {
+      "id": "TC-066",
+      "status": "PASS",
+      "actual": {
+        "identicalRows": 3,
+        "pidBefore": 34684,
+        "pidAfter": 8956,
+        "sameDatabasePath": "<ISOLATED_TEST_DIR>\\stability.db",
+        "sqliteIntegrity": [
+          {
+            "integrity_check": "ok"
+          }
+        ]
+      },
+      "durationMs": 744
+    },
+    {
+      "id": "TC-067",
+      "status": "PASS",
+      "actual": {
+        "simultaneousCreates": 2,
+        "uniqueRows": true,
+        "bothTabsFunctional": true,
+        "sameNoteBehavior": "Last completed save wins (existing documented behavior); no merge/conflict detection or live refresh",
+        "sentinelPreserved": true
+      },
+      "durationMs": 9796
+    },
+    {
+      "id": "TC-069",
+      "status": "PASS",
+      "actual": {
+        "completedCycles": 50,
+        "operations": 150,
+        "uniqueIds": 50,
+        "unchangedSentinelRows": 3,
+        "firstTenMedianMs": 325,
+        "lastTenMedianMs": 327,
+        "degradationThresholdMs": 825,
+        "elapsedMs": 150398,
+        "pacingMsPerCycle": 3000,
+        "integrity": "ok"
+      },
+      "durationMs": 150467
+    },
+    {
+      "id": "TC-070",
+      "status": "PASS",
+      "actual": {
+        "notice": "This is a shared demo. Anyone with access can read, change, or delete notes. Please keep sensitive information out.",
+        "desktopVisible": true,
+        "mobileVisible": true,
+        "mobileOverflow": false
+      },
+      "durationMs": 127
+    },
+    {
+      "id": "TC-068",
+      "status": "PASS",
+      "actual": {
+        "pageErrors": 0,
+        "unexpectedConsoleErrors": 0,
+        "expectedSimulationConsoleErrors": 3,
+        "scope": "Both tabs; normal CRUD, restarts, failure recovery and all 50 cycles"
+      },
+      "durationMs": 0
+    }
+  ],
+  "cycles": [
+    {
+      "cycle": 1,
+      "createdId": 6,
+      "activeMs": 408,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 2,
+      "createdId": 7,
+      "activeMs": 324,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 3,
+      "createdId": 8,
+      "activeMs": 326,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 4,
+      "createdId": 9,
+      "activeMs": 338,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 5,
+      "createdId": 10,
+      "activeMs": 321,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 6,
+      "createdId": 11,
+      "activeMs": 324,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 7,
+      "createdId": 12,
+      "activeMs": 310,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 8,
+      "createdId": 13,
+      "activeMs": 315,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 9,
+      "createdId": 14,
+      "activeMs": 327,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 10,
+      "createdId": 15,
+      "activeMs": 326,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 11,
+      "createdId": 16,
+      "activeMs": 323,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 12,
+      "createdId": 17,
+      "activeMs": 330,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 13,
+      "createdId": 18,
+      "activeMs": 322,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 14,
+      "createdId": 19,
+      "activeMs": 326,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 15,
+      "createdId": 20,
+      "activeMs": 324,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 16,
+      "createdId": 21,
+      "activeMs": 320,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 17,
+      "createdId": 22,
+      "activeMs": 323,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 18,
+      "createdId": 23,
+      "activeMs": 321,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 19,
+      "createdId": 24,
+      "activeMs": 320,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 20,
+      "createdId": 25,
+      "activeMs": 328,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 21,
+      "createdId": 26,
+      "activeMs": 318,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 22,
+      "createdId": 27,
+      "activeMs": 326,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 23,
+      "createdId": 28,
+      "activeMs": 315,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 24,
+      "createdId": 29,
+      "activeMs": 310,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 25,
+      "createdId": 30,
+      "activeMs": 319,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 26,
+      "createdId": 31,
+      "activeMs": 327,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 27,
+      "createdId": 32,
+      "activeMs": 323,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 28,
+      "createdId": 33,
+      "activeMs": 322,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 29,
+      "createdId": 34,
+      "activeMs": 321,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 30,
+      "createdId": 35,
+      "activeMs": 256,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 31,
+      "createdId": 36,
+      "activeMs": 326,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 32,
+      "createdId": 37,
+      "activeMs": 303,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 33,
+      "createdId": 38,
+      "activeMs": 305,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 34,
+      "createdId": 39,
+      "activeMs": 328,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 35,
+      "createdId": 40,
+      "activeMs": 325,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 36,
+      "createdId": 41,
+      "activeMs": 319,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 37,
+      "createdId": 42,
+      "activeMs": 331,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 38,
+      "createdId": 43,
+      "activeMs": 316,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 39,
+      "createdId": 44,
+      "activeMs": 319,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 40,
+      "createdId": 45,
+      "activeMs": 305,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 41,
+      "createdId": 46,
+      "activeMs": 294,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 42,
+      "createdId": 47,
+      "activeMs": 318,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 43,
+      "createdId": 48,
+      "activeMs": 302,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 44,
+      "createdId": 49,
+      "activeMs": 311,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 45,
+      "createdId": 50,
+      "activeMs": 347,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 46,
+      "createdId": 51,
+      "activeMs": 325,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 47,
+      "createdId": 52,
+      "activeMs": 334,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 48,
+      "createdId": 53,
+      "activeMs": 346,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 49,
+      "createdId": 54,
+      "activeMs": 458,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    },
+    {
+      "cycle": 50,
+      "createdId": 55,
+      "activeMs": 329,
+      "rowCountAfterDelete": 3,
+      "sentinelRowsIdentical": true
+    }
+  ],
+  "pageErrors": [],
+  "normalBefore": {
+    "http://localhost:3000/api/health": 200,
+    "http://localhost:5173": 200
+  },
+  "normalAfter": {
+    "http://localhost:3000/api/health": 200,
+    "http://localhost:5173": 200
+  },
+  "cleanup": "Isolated browser, frontend and backend stopped; isolated SQLite retained in temporary directory for evidence. Normal manual-test services were never stopped."
+}

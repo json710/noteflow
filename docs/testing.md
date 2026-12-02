@@ -1,11 +1,22 @@
 # Testing record
 
-- 2026-12-01: `npm test` passed 5 backend tests using in-memory SQLite and a temporary file; no production data was used.
-- 2026-12-01: `npm run lint` passed.
-- 2026-12-01: `npm run build` passed.
-- Docker build and volume recreation: not run; Docker is not installed in the environment.
-- Desktop, tablet, mobile, theme, keyboard, long-content, refresh, and backend-restart browser checks: not run.
-- Frontend component tests: not yet implemented.
-- GitHub Actions, Railway deployment, live health check, and redeployment persistence: not run.
+## Final local checks — 1 December 2026
 
-These results describe the automated checks actually performed, not an independent human review.
+- `npm run lint`: PASS; no lint diagnostics.
+- `npm test`: PASS; 5/5 backend tests in one file, using isolated in-memory/temporary SQLite.
+- `npm run build`: PASS; production Vite bundle created (1,561 modules transformed).
+- Captured output: [submission-checks.txt](submission-checks.txt). The absolute workspace path is replaced with `<PROJECT>` for privacy; results are unchanged.
+
+## Acceptance and browser evidence
+
+- TC-001–TC-062: manually verified and explicitly approved by the project owner. Case-specific execution artifacts were not supplied; this is user-confirmed acceptance, not agent-observed testing.
+- TC-063–TC-070: PASS through actual Playwright interactions, isolated backend control, and file-backed SQLite. The suite ran twice with 50 complete CRUD cycles per run. See [stability report](STABILITY_TEST_REPORT.md) and [consolidated UAT](UAT_REPORT.md).
+- Light, dark, editor, and mobile submission screenshots: actual browser captures with synthetic, intercepted data. They do not constitute manual UAT evidence.
+- GitHub Actions repeats installation, lint, tests, and build on Node 22. See [the workflow runs](https://github.com/json710/noteflow/actions/workflows/ci.yml) and the final delivery's exact commit/run link.
+
+## Not claimed
+
+- No Docker build/volume lifecycle test; Docker is unavailable here.
+- No deployment, live-host health check, or hosted redeployment-persistence test.
+- No dedicated frontend component-test suite, complete accessibility certification, physical-device/browser matrix, or long-duration production-load test.
+- The original assignment was supplied on 2 December 2026 and reviewed in [submission readiness](SUBMISSION_READINESS.md). Its deployment/live-URL requirement remains incomplete by owner instruction. Individual manual test definitions remain unavailable.

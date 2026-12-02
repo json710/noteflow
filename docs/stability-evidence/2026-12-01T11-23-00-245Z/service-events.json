@@ -1,0 +1,139 @@
+[
+  {
+    "at": "2026-12-01T11:23:00.284Z",
+    "case": "setup",
+    "type": "backend-start",
+    "detail": {
+      "pid": 12484,
+      "backendUrl": "http://127.0.0.1:53446",
+      "databasePath": "<ISOLATED_TEST_DIR>\\stability.db"
+    }
+  },
+  {
+    "at": "2026-12-01T11:23:00.595Z",
+    "case": "setup",
+    "type": "backend-stdout",
+    "detail": "NoteFlow listening on port 53446\n"
+  },
+  {
+    "at": "2026-12-01T11:23:00.620Z",
+    "case": "setup",
+    "type": "backend-ready",
+    "detail": {
+      "pid": 12484
+    }
+  },
+  {
+    "at": "2026-12-01T11:23:00.847Z",
+    "case": "setup",
+    "type": "frontend-start",
+    "detail": {
+      "frontendUrl": "http://127.0.0.1:53447"
+    }
+  },
+  {
+    "at": "2026-12-01T11:23:02.530Z",
+    "case": "TC-063",
+    "type": "backend-stop-request",
+    "detail": {
+      "pid": 12484,
+      "signal": "SIGTERM"
+    }
+  },
+  {
+    "at": "2026-12-01T11:23:02.536Z",
+    "case": "TC-063",
+    "type": "backend-exit",
+    "detail": {
+      "pid": 12484,
+      "code": null,
+      "signal": "SIGTERM"
+    }
+  },
+  {
+    "at": "2026-12-01T11:23:02.614Z",
+    "case": "TC-064",
+    "type": "backend-start",
+    "detail": {
+      "pid": 34684,
+      "backendUrl": "http://127.0.0.1:53446",
+      "databasePath": "<ISOLATED_TEST_DIR>\\stability.db"
+    }
+  },
+  {
+    "at": "2026-12-01T11:23:02.946Z",
+    "case": "TC-064",
+    "type": "backend-stdout",
+    "detail": "NoteFlow listening on port 53446\n"
+  },
+  {
+    "at": "2026-12-01T11:23:02.956Z",
+    "case": "TC-064",
+    "type": "backend-ready",
+    "detail": {
+      "pid": 34684
+    }
+  },
+  {
+    "at": "2026-12-01T11:23:03.640Z",
+    "case": "TC-066",
+    "type": "backend-stop-request",
+    "detail": {
+      "pid": 34684,
+      "signal": "SIGTERM"
+    }
+  },
+  {
+    "at": "2026-12-01T11:23:03.648Z",
+    "case": "TC-066",
+    "type": "backend-exit",
+    "detail": {
+      "pid": 34684,
+      "code": null,
+      "signal": "SIGTERM"
+    }
+  },
+  {
+    "at": "2026-12-01T11:23:03.653Z",
+    "case": "TC-066",
+    "type": "backend-start",
+    "detail": {
+      "pid": 8956,
+      "backendUrl": "http://127.0.0.1:53446",
+      "databasePath": "<ISOLATED_TEST_DIR>\\stability.db"
+    }
+  },
+  {
+    "at": "2026-12-01T11:23:04.052Z",
+    "case": "TC-066",
+    "type": "backend-stdout",
+    "detail": "NoteFlow listening on port 53446\n"
+  },
+  {
+    "at": "2026-12-01T11:23:04.100Z",
+    "case": "TC-066",
+    "type": "backend-ready",
+    "detail": {
+      "pid": 8956
+    }
+  },
+  {
+    "at": "2026-12-01T11:25:45.061Z",
+    "case": "cleanup",
+    "type": "backend-stop-request",
+    "detail": {
+      "pid": 8956,
+      "signal": "SIGTERM"
+    }
+  },
+  {
+    "at": "2026-12-01T11:25:45.068Z",
+    "case": "cleanup",
+    "type": "backend-exit",
+    "detail": {
+      "pid": 8956,
+      "code": null,
+      "signal": "SIGTERM"
+    }
+  }
+]

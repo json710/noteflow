@@ -1,0 +1,38 @@
+Privacy note: absolute workspace path replaced with <PROJECT>; output and results otherwise unchanged.
+Post-UAT validation: 2026-12-01, Asia/Kuala_Lumpur
+Commands: npm.cmd run lint; npm.cmd test; npm.cmd run build
+Exit code: 0
+
+> noteflow@1.0.0 lint
+> eslint .
+
+
+> noteflow@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <PROJECT>
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  19:26:32
+   Duration  686ms (import 66%, tests 30%, transform 4%, worker 1%)
+
+
+> noteflow@1.0.0 build
+> npm run build -w client
+
+
+> noteflow-client@1.0.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 1561 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:  0.30 kB
+dist/assets/index-D7zB22rW.css   22.59 kB │ gzip:  5.54 kB
+dist/assets/index-ljCrR1kG.js   104.53 kB │ gzip: 38.68 kB
+✓ built in 3.44s

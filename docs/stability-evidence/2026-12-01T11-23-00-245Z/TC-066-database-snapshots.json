@@ -1,0 +1,67 @@
+{
+  "before": [
+    {
+      "id": 1,
+      "title": "UAT persistence sentinel",
+      "content": "Keep this exact content through restarts and 50 cycles.\nUnicode: café, 中文, ✓.",
+      "category": "Personal",
+      "is_favorite": 0,
+      "created_at": "2026-12-01T11:23:02.270Z",
+      "updated_at": "2026-12-01T11:23:02.270Z"
+    },
+    {
+      "id": 2,
+      "title": "UAT recovery sentinel",
+      "content": "Created successfully after backend restart.",
+      "category": "Ideas",
+      "is_favorite": 0,
+      "created_at": "2026-12-01T11:23:03.051Z",
+      "updated_at": "2026-12-01T11:23:03.051Z"
+    },
+    {
+      "id": 3,
+      "title": "UAT retry preserved title",
+      "content": "Unsaved content must survive a failed POST.\nSecond line, café, 中文.",
+      "category": "Uncategorized",
+      "is_favorite": 0,
+      "created_at": "2026-12-01T11:23:03.431Z",
+      "updated_at": "2026-12-01T11:23:03.431Z"
+    }
+  ],
+  "after": [
+    {
+      "id": 1,
+      "title": "UAT persistence sentinel",
+      "content": "Keep this exact content through restarts and 50 cycles.\nUnicode: café, 中文, ✓.",
+      "category": "Personal",
+      "is_favorite": 0,
+      "created_at": "2026-12-01T11:23:02.270Z",
+      "updated_at": "2026-12-01T11:23:02.270Z"
+    },
+    {
+      "id": 2,
+      "title": "UAT recovery sentinel",
+      "content": "Created successfully after backend restart.",
+      "category": "Ideas",
+      "is_favorite": 0,
+      "created_at": "2026-12-01T11:23:03.051Z",
+      "updated_at": "2026-12-01T11:23:03.051Z"
+    },
+    {
+      "id": 3,
+      "title": "UAT retry preserved title",
+      "content": "Unsaved content must survive a failed POST.\nSecond line, café, 中文.",
+      "category": "Uncategorized",
+      "is_favorite": 0,
+      "created_at": "2026-12-01T11:23:03.431Z",
+      "updated_at": "2026-12-01T11:23:03.431Z"
+    }
+  ],
+  "pidBefore": 34684,
+  "pidAfter": 8956,
+  "integrity": [
+    {
+      "integrity_check": "ok"
+    }
+  ]
+}

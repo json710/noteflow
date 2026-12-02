@@ -1,0 +1,138 @@
+[
+  {
+    "at": "2026-12-01T11:23:02.079Z",
+    "case": "setup",
+    "tab": "A",
+    "type": "debug",
+    "text": "[vite] connecting...",
+    "simulation": null
+  },
+  {
+    "at": "2026-12-01T11:23:02.083Z",
+    "case": "setup",
+    "tab": "A",
+    "type": "debug",
+    "text": "[vite] connected.",
+    "simulation": null
+  },
+  {
+    "at": "2026-12-01T11:23:02.556Z",
+    "case": "TC-063",
+    "tab": "A",
+    "type": "error",
+    "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "simulation": "intentional backend outage"
+  },
+  {
+    "at": "2026-12-01T11:23:02.557Z",
+    "case": "TC-063",
+    "tab": "A",
+    "type": "error",
+    "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "simulation": "intentional backend outage"
+  },
+  {
+    "at": "2026-12-01T11:23:03.366Z",
+    "case": "TC-065",
+    "tab": "A",
+    "type": "error",
+    "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "simulation": "intentional intercepted save 503"
+  },
+  {
+    "at": "2026-12-01T11:23:04.135Z",
+    "case": "TC-066",
+    "tab": "A",
+    "type": "debug",
+    "text": "[vite] connecting...",
+    "simulation": null
+  },
+  {
+    "at": "2026-12-01T11:23:04.140Z",
+    "case": "TC-066",
+    "tab": "A",
+    "type": "debug",
+    "text": "[vite] connected.",
+    "simulation": null
+  },
+  {
+    "at": "2026-12-01T11:23:04.465Z",
+    "case": "TC-067",
+    "tab": "B",
+    "type": "debug",
+    "text": "[vite] connecting...",
+    "simulation": null
+  },
+  {
+    "at": "2026-12-01T11:23:04.474Z",
+    "case": "TC-067",
+    "tab": "B",
+    "type": "debug",
+    "text": "[vite] connected.",
+    "simulation": null
+  },
+  {
+    "at": "2026-12-01T11:23:04.936Z",
+    "case": "TC-067",
+    "tab": "A",
+    "type": "debug",
+    "text": "[vite] connecting...",
+    "simulation": null
+  },
+  {
+    "at": "2026-12-01T11:23:04.941Z",
+    "case": "TC-067",
+    "tab": "B",
+    "type": "debug",
+    "text": "[vite] connecting...",
+    "simulation": null
+  },
+  {
+    "at": "2026-12-01T11:23:04.943Z",
+    "case": "TC-067",
+    "tab": "A",
+    "type": "debug",
+    "text": "[vite] connected.",
+    "simulation": null
+  },
+  {
+    "at": "2026-12-01T11:23:04.993Z",
+    "case": "TC-067",
+    "tab": "B",
+    "type": "debug",
+    "text": "[vite] connected.",
+    "simulation": null
+  },
+  {
+    "at": "2026-12-01T11:23:09.941Z",
+    "case": "TC-067",
+    "tab": "A",
+    "type": "debug",
+    "text": "[vite] connecting...",
+    "simulation": null
+  },
+  {
+    "at": "2026-12-01T11:23:09.961Z",
+    "case": "TC-067",
+    "tab": "A",
+    "type": "debug",
+    "text": "[vite] connected.",
+    "simulation": null
+  },
+  {
+    "at": "2026-12-01T11:23:14.217Z",
+    "case": "TC-069",
+    "tab": "A",
+    "type": "debug",
+    "text": "[vite] connecting...",
+    "simulation": null
+  },
+  {
+    "at": "2026-12-01T11:23:14.237Z",
+    "case": "TC-069",
+    "tab": "A",
+    "type": "debug",
+    "text": "[vite] connected.",
+    "simulation": null
+  }
+]

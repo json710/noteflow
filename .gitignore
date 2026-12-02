@@ -23,3 +23,17 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Machine-local design tooling and superseded review captures
+.impeccable/config.local.json
+client/review/
+docs/stability-evidence/2026-12-01T11-19-41-606Z/
+
+# Credentials and private key material
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+*.tsbuildinfo
