@@ -146,7 +146,7 @@ Optional browser evidence scripts are documented in [scripts/README.md](scripts/
 - Backend-outage feedback occurs on the next request; some proxy errors have generic retry text.
 - No complete accessibility certification, cross-browser/device matrix, or long-duration production load test is claimed.
 - Docker build/volume behavior has not been executed in this environment.
-- Detailed Railway logs and direct volume inspection require authenticated dashboard access. Hosted restart/redeployment persistence is tracked separately in the [production report](docs/PRODUCTION_TEST_REPORT.md); local restart tests alone are not treated as hosted proof.
+- Detailed Railway logs and direct volume inspection require authenticated dashboard access. Hosted restart/redeployment persistence is **NOT VERIFIED**: Railway skipped the documentation-only push, so the unchanged test note did not prove survival across restart. All temporary test notes were cleaned up. See the [production report](docs/PRODUCTION_TEST_REPORT.md); local restart tests alone are not treated as hosted proof.
 
 ## Docker and deployment status
 

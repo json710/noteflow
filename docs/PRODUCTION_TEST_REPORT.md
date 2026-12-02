@@ -30,7 +30,7 @@ Browser: Microsoft Edge/Chromium 158.0.4370.45 via Playwright. Run: `2026-12-02T
 | Themes and layouts | PASS | Light/dark, grid/list, 1440×1000 desktop, 768×1024 tablet, and 390×844 mobile; no horizontal overflow; mobile navigation opened/closed with inert background |
 | Browser/API errors | PASS | 0 unexpected console errors, 0 page exceptions, 0 API error responses during the successful production run |
 | Existing data safety | PASS | Existing note ID retained; no pre-existing note was edited/deleted; unrelated content omitted from evidence |
-| Hosted persistence across redeployment | PENDING | A separate sentinel is saved before the authorized GitHub-triggered redeployment; result will be added only after a distinct successful Railway deployment is verified |
+| Hosted persistence across redeployment | NOT VERIFIED | Railway skipped `c5b8862` because watched paths were unchanged. ID 6 remained byte-for-byte equivalent at the API-field level, but no intervening restart/redeployment was evidenced. It was then safely deleted. |
 
 Evidence: [results](production-evidence/2026-12-02T09-24-10-489Z/results.json), [API records](production-evidence/2026-12-02T09-24-10-489Z/api-responses.json), [console](production-evidence/2026-12-02T09-24-10-489Z/console.json), [desktop](production-evidence/2026-12-02T09-24-10-489Z/desktop-light.png), [mobile](production-evidence/2026-12-02T09-24-10-489Z/responsive-390.png), [category filter](production-evidence/2026-12-02T09-24-10-489Z/category-filter.png), [favorites](production-evidence/2026-12-02T09-24-10-489Z/favorites.png).
 
@@ -38,7 +38,9 @@ Evidence: [results](production-evidence/2026-12-02T09-24-10-489Z/results.json), 
 
 IDs 2–4 were deleted during the browser suite. ID 5 was initially retained for a manual restart, then deleted after dashboard access remained unavailable; [cleanup evidence](production-evidence/2026-12-02T09-24-10-489Z/cleanup.json) confirms 204 followed by 404 and no remaining notes for that run prefix. That run's `BLOCKED` persistence result is preserved as historical evidence, not overwritten.
 
-Public Railway deployment metadata was subsequently discovered through GitHub. A new, distinct sentinel **ID 6** was created through the browser for a controlled, GitHub-triggered redeployment. [Before-state and prior deployment identity](production-evidence/persistence-before.json) and [screenshot](production-evidence/persistence-before.png) are retained. Verification must compare every stored field after a newer Railway deployment for the pushed SHA reports success, then remove only ID 6. A normal refresh alone is not accepted as restart proof.
+Public Railway deployment metadata was subsequently discovered through GitHub. A new sentinel **ID 6** was created through the browser; [before-state](production-evidence/persistence-before.json) and [screenshot](production-evidence/persistence-before.png) are retained. Railway's status for `c5b886239dac29d683a6bd20a30b2764314a566c` was success with description **“No deployment needed - watched paths not modified”**. No distinct deployment was recorded; live deployment remained **8221558201**, revision `45700e77200712437c1aa93d8f88c21d3b0e79de`.
+
+At the final checkpoint, API comparison confirmed every field of ID 6 unchanged, and the note was reopened in the actual browser. This demonstrates retention between requests, **not persistence across restart**. Only ID 6 was then deleted through the UI confirmation (204), and a subsequent read returned 404. No test notes for its prefix remained; unrelated note IDs were preserved. See [checkpoint evidence](production-evidence/final-checkpoint.json), [final read](production-evidence/sentinel-final-read.png), and [cleanup](production-evidence/sentinel-cleanup.png).
 
 ## Bugs, fixes, and limitations
 
@@ -48,6 +50,15 @@ Public Railway deployment metadata was subsequently discovered through GitHub. A
 - These checks cover one browser engine and emulated viewport sizes, not physical mobile devices or a production load test. Local 50-cycle UAT is not presented as hosted load testing.
 - Pre-existing note bodies are not published. Only uniquely named test notes are mutated; cleanup is guarded by owned IDs and exact title/content comparisons.
 
-## Final delivery gates
+## Final checkpoint and submission verdict
 
-The final delivery must include lint, all automated tests, production build, exact-final-commit GitHub Actions, Railway status, and the hosted persistence outcome. Inaccessible checks remain explicitly BLOCKED or NOT VERIFIED. This report is updated when the redeployment check finishes; deployment authorization is no longer a blocker.
+- Checkpoint commit `c5b886239dac29d683a6bd20a30b2764314a566c`: [GitHub Actions PASS](https://github.com/json710/noteflow/actions/runs/46852491208).
+- Railway: existing live deployment successful; checkpoint documentation-only commit was explicitly skipped, not redeployed. The public health endpoint remained 200.
+- Prior local lint, all 5 automated tests, and production build passed; this checkpoint only updates documentation/evidence, so completed tests were not repeated.
+- Test notes IDs 2–6 have been cleaned up by owned-ID operations. No unrelated note was edited or deleted.
+- **Hosted restart persistence: NOT VERIFIED. Detailed Railway logs: BLOCKED by authentication.** Neither is upgraded to PASS merely because the service responds or CI passes.
+- Mandatory assignment deliverables, including the live URL, are present. The submission package is ready **with these disclosed verification limitations**, not with a claim that every hosted-verification check passed.
+
+To complete the outstanding persistence check, share an authenticated Railway page for the existing `noteflow-server` service. A fresh sentinel must be created **before** choosing the active deployment's **Redeploy** action (or Restart); keep `/app/data` attached, wait for Success, compare the sentinel, and remove it. ID 6 cannot be reused as evidence because it has already been deleted. No new service or UI change is needed.
+
+The final delivery message supplies the exact documentation-finalization commit and its own CI result; the checkpoint CI link above is not substituted for that final-commit check.

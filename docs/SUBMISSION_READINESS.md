@@ -67,3 +67,9 @@ The [GitHub Actions workflow](https://github.com/json710/noteflow/actions/workfl
 - Verification tools: [scripts guide](../scripts/README.md)
 
 The mandatory assignment deliverables now include a verified live application. Final handoff must retain the exact final-commit CI result and the hosted persistence status from the production report; no inaccessible check is silently marked passed.
+
+## Production checkpoint completion
+
+Commit `c5b8862` passed [CI](https://github.com/json710/noteflow/actions/runs/46852491208). Railway explicitly skipped its deployment because watched paths did not change; the recorded live deployment remains revision `45700e7`. Sentinel ID 6 was verified unchanged, reopened in-browser, then deleted with confirmation and verified absent (204 → 404). No temporary test notes remain from these runs.
+
+**Verdict: submission package ready with disclosed limitations.** Hosted CRUD/filter/sort/responsive checks passed, and the live URL satisfies the assignment's deployment deliverable. Persistence **across a Railway restart/redeployment remains NOT VERIFIED**, since no such event was evidenced. Detailed logs remain BLOCKED by dashboard authentication. See [final production evidence](production-evidence/final-checkpoint.json) and [the remaining manual action](PRODUCTION_TEST_REPORT.md#final-checkpoint-and-submission-verdict). No completed tests were repeated or application behavior changed during checkpoint completion.
