@@ -17,6 +17,6 @@
 ## Not claimed
 
 - No Docker build/volume lifecycle test; Docker is unavailable here.
-- No deployment, live-host health check, or hosted redeployment-persistence test.
+- Hosted HTTPS, health, CRUD, filters, sorting, and responsive checks are now recorded in [PRODUCTION_TEST_REPORT.md](PRODUCTION_TEST_REPORT.md). Hosted redeployment persistence has its own explicit status there.
 - No dedicated frontend component-test suite, complete accessibility certification, physical-device/browser matrix, or long-duration production-load test.
-- The original assignment was supplied on 2 December 2026 and reviewed in [submission readiness](SUBMISSION_READINESS.md). Its deployment/live-URL requirement remains incomplete by owner instruction. Individual manual test definitions remain unavailable.
+- The original assignment was reviewed in [submission readiness](SUBMISSION_READINESS.md); the owner subsequently authorized and initiated Railway deployment. Its public URL is verified. Individual manual test definitions remain unavailable.

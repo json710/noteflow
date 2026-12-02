@@ -1,0 +1,1239 @@
+[
+  {
+    "at": "2026-12-02T09:24:11.454Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/stats",
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "totalNotes": 1,
+        "favoriteNotes": 0,
+        "categoryCount": 1,
+        "categories": {
+          "Personal": 1
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:11.455Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes?sort=updated",
+    "status": 200,
+    "body": {
+      "success": true,
+      "matchingTestNotes": [],
+      "otherNoteCount": 1
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:11.747Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes?sort=updated&search=NF-PROD-UAT-2026-12-02T09-24-10-489Z",
+    "status": 200,
+    "body": {
+      "success": true,
+      "matchingTestNotes": [],
+      "otherNoteCount": 0
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:11.748Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/stats",
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "totalNotes": 1,
+        "favoriteNotes": 0,
+        "categoryCount": 1,
+        "categories": {
+          "Personal": 1
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:11.939Z",
+    "method": "POST",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes",
+    "status": 201,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 2,
+        "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Alpha",
+        "content": "NF-PROD-UAT-2026-12-02T09-24-10-489Z needle — original multiline content.\nUnicode café 中文.",
+        "category": "Work",
+        "is_favorite": false,
+        "created_at": "2026-12-02T09:24:23.762Z",
+        "updated_at": "2026-12-02T09:24:23.762Z"
+      },
+      "message": "Note created"
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:11.958Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes?sort=updated&search=NF-PROD-UAT-2026-12-02T09-24-10-489Z",
+    "status": 200,
+    "body": {
+      "success": true,
+      "matchingTestNotes": [
+        {
+          "id": 2,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Alpha",
+          "content": "NF-PROD-UAT-2026-12-02T09-24-10-489Z needle — original multiline content.\nUnicode café 中文.",
+          "category": "Work",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:23.762Z",
+          "updated_at": "2026-12-02T09:24:23.762Z"
+        }
+      ],
+      "otherNoteCount": 0
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:11.959Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/stats",
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "totalNotes": 2,
+        "favoriteNotes": 0,
+        "categoryCount": 2,
+        "categories": {
+          "Personal": 1,
+          "Work": 1
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:12.223Z",
+    "method": "POST",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes",
+    "status": 201,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 3,
+        "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Zulu",
+        "content": "Temporary production test note; safe to remove by this run.",
+        "category": "Personal",
+        "is_favorite": false,
+        "created_at": "2026-12-02T09:24:24.046Z",
+        "updated_at": "2026-12-02T09:24:24.046Z"
+      },
+      "message": "Note created"
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:12.235Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/stats",
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "totalNotes": 3,
+        "favoriteNotes": 0,
+        "categoryCount": 2,
+        "categories": {
+          "Personal": 2,
+          "Work": 1
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:12.251Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes?sort=updated&search=NF-PROD-UAT-2026-12-02T09-24-10-489Z",
+    "status": 200,
+    "body": {
+      "success": true,
+      "matchingTestNotes": [
+        {
+          "id": 3,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Zulu",
+          "content": "Temporary production test note; safe to remove by this run.",
+          "category": "Personal",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:24.046Z",
+          "updated_at": "2026-12-02T09:24:24.046Z"
+        },
+        {
+          "id": 2,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Alpha",
+          "content": "NF-PROD-UAT-2026-12-02T09-24-10-489Z needle — original multiline content.\nUnicode café 中文.",
+          "category": "Work",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:23.762Z",
+          "updated_at": "2026-12-02T09:24:23.762Z"
+        }
+      ],
+      "otherNoteCount": 0
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:12.480Z",
+    "method": "POST",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes",
+    "status": 201,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 4,
+        "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Middle",
+        "content": "Temporary production test for categories and sorting.",
+        "category": "Ideas",
+        "is_favorite": false,
+        "created_at": "2026-12-02T09:24:24.303Z",
+        "updated_at": "2026-12-02T09:24:24.303Z"
+      },
+      "message": "Note created"
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:12.493Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes?sort=updated&search=NF-PROD-UAT-2026-12-02T09-24-10-489Z",
+    "status": 200,
+    "body": {
+      "success": true,
+      "matchingTestNotes": [
+        {
+          "id": 4,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Middle",
+          "content": "Temporary production test for categories and sorting.",
+          "category": "Ideas",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:24.303Z",
+          "updated_at": "2026-12-02T09:24:24.303Z"
+        },
+        {
+          "id": 3,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Zulu",
+          "content": "Temporary production test note; safe to remove by this run.",
+          "category": "Personal",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:24.046Z",
+          "updated_at": "2026-12-02T09:24:24.046Z"
+        },
+        {
+          "id": 2,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Alpha",
+          "content": "NF-PROD-UAT-2026-12-02T09-24-10-489Z needle — original multiline content.\nUnicode café 中文.",
+          "category": "Work",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:23.762Z",
+          "updated_at": "2026-12-02T09:24:23.762Z"
+        }
+      ],
+      "otherNoteCount": 0
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:12.493Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/stats",
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "totalNotes": 4,
+        "favoriteNotes": 0,
+        "categoryCount": 3,
+        "categories": {
+          "Ideas": 1,
+          "Personal": 2,
+          "Work": 1
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:12.710Z",
+    "method": "PUT",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/2",
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 2,
+        "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Alpha edited",
+        "content": "NF-PROD-UAT-2026-12-02T09-24-10-489Z needle — edited text.\nExact preservation: café 中文 ✓.",
+        "category": "Study",
+        "is_favorite": false,
+        "created_at": "2026-12-02T09:24:23.762Z",
+        "updated_at": "2026-12-02T09:24:24.534Z"
+      },
+      "message": "Note updated"
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:12.722Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes?sort=updated&search=NF-PROD-UAT-2026-12-02T09-24-10-489Z",
+    "status": 200,
+    "body": {
+      "success": true,
+      "matchingTestNotes": [
+        {
+          "id": 2,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Alpha edited",
+          "content": "NF-PROD-UAT-2026-12-02T09-24-10-489Z needle — edited text.\nExact preservation: café 中文 ✓.",
+          "category": "Study",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:23.762Z",
+          "updated_at": "2026-12-02T09:24:24.534Z"
+        },
+        {
+          "id": 4,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Middle",
+          "content": "Temporary production test for categories and sorting.",
+          "category": "Ideas",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:24.303Z",
+          "updated_at": "2026-12-02T09:24:24.303Z"
+        },
+        {
+          "id": 3,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Zulu",
+          "content": "Temporary production test note; safe to remove by this run.",
+          "category": "Personal",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:24.046Z",
+          "updated_at": "2026-12-02T09:24:24.046Z"
+        }
+      ],
+      "otherNoteCount": 0
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:12.724Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/stats",
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "totalNotes": 4,
+        "favoriteNotes": 0,
+        "categoryCount": 3,
+        "categories": {
+          "Ideas": 1,
+          "Personal": 2,
+          "Study": 1
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:13.131Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes?sort=updated&search=NF-PROD-UAT-2026-12-02T09-24-10-489Z+needle",
+    "status": 200,
+    "body": {
+      "success": true,
+      "matchingTestNotes": [
+        {
+          "id": 2,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Alpha edited",
+          "content": "NF-PROD-UAT-2026-12-02T09-24-10-489Z needle — edited text.\nExact preservation: café 中文 ✓.",
+          "category": "Study",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:23.762Z",
+          "updated_at": "2026-12-02T09:24:24.534Z"
+        }
+      ],
+      "otherNoteCount": 0
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:13.134Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/stats",
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "totalNotes": 4,
+        "favoriteNotes": 0,
+        "categoryCount": 3,
+        "categories": {
+          "Ideas": 1,
+          "Personal": 2,
+          "Study": 1
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:13.405Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes?sort=updated&search=NF-PROD-UAT-2026-12-02T09-24-10-489Z",
+    "status": 200,
+    "body": {
+      "success": true,
+      "matchingTestNotes": [
+        {
+          "id": 2,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Alpha edited",
+          "content": "NF-PROD-UAT-2026-12-02T09-24-10-489Z needle — edited text.\nExact preservation: café 中文 ✓.",
+          "category": "Study",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:23.762Z",
+          "updated_at": "2026-12-02T09:24:24.534Z"
+        },
+        {
+          "id": 4,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Middle",
+          "content": "Temporary production test for categories and sorting.",
+          "category": "Ideas",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:24.303Z",
+          "updated_at": "2026-12-02T09:24:24.303Z"
+        },
+        {
+          "id": 3,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Zulu",
+          "content": "Temporary production test note; safe to remove by this run.",
+          "category": "Personal",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:24.046Z",
+          "updated_at": "2026-12-02T09:24:24.046Z"
+        }
+      ],
+      "otherNoteCount": 0
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:13.409Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/stats",
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "totalNotes": 4,
+        "favoriteNotes": 0,
+        "categoryCount": 3,
+        "categories": {
+          "Ideas": 1,
+          "Personal": 2,
+          "Study": 1
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:13.443Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes?sort=updated&search=NF-PROD-UAT-2026-12-02T09-24-10-489Z&category=Study",
+    "status": 200,
+    "body": {
+      "success": true,
+      "matchingTestNotes": [
+        {
+          "id": 2,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Alpha edited",
+          "content": "NF-PROD-UAT-2026-12-02T09-24-10-489Z needle — edited text.\nExact preservation: café 中文 ✓.",
+          "category": "Study",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:23.762Z",
+          "updated_at": "2026-12-02T09:24:24.534Z"
+        }
+      ],
+      "otherNoteCount": 0
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:13.444Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/stats",
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "totalNotes": 4,
+        "favoriteNotes": 0,
+        "categoryCount": 3,
+        "categories": {
+          "Ideas": 1,
+          "Personal": 2,
+          "Study": 1
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:13.508Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes?sort=updated&search=NF-PROD-UAT-2026-12-02T09-24-10-489Z",
+    "status": 200,
+    "body": {
+      "success": true,
+      "matchingTestNotes": [
+        {
+          "id": 2,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Alpha edited",
+          "content": "NF-PROD-UAT-2026-12-02T09-24-10-489Z needle — edited text.\nExact preservation: café 中文 ✓.",
+          "category": "Study",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:23.762Z",
+          "updated_at": "2026-12-02T09:24:24.534Z"
+        },
+        {
+          "id": 4,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Middle",
+          "content": "Temporary production test for categories and sorting.",
+          "category": "Ideas",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:24.303Z",
+          "updated_at": "2026-12-02T09:24:24.303Z"
+        },
+        {
+          "id": 3,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Zulu",
+          "content": "Temporary production test note; safe to remove by this run.",
+          "category": "Personal",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:24.046Z",
+          "updated_at": "2026-12-02T09:24:24.046Z"
+        }
+      ],
+      "otherNoteCount": 0
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:13.508Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/stats",
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "totalNotes": 4,
+        "favoriteNotes": 0,
+        "categoryCount": 3,
+        "categories": {
+          "Ideas": 1,
+          "Personal": 2,
+          "Study": 1
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:13.539Z",
+    "method": "PATCH",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/3/favorite",
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 3,
+        "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Zulu",
+        "content": "Temporary production test note; safe to remove by this run.",
+        "category": "Personal",
+        "is_favorite": true,
+        "created_at": "2026-12-02T09:24:24.046Z",
+        "updated_at": "2026-12-02T09:24:25.363Z"
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:13.551Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes?sort=updated&search=NF-PROD-UAT-2026-12-02T09-24-10-489Z",
+    "status": 200,
+    "body": {
+      "success": true,
+      "matchingTestNotes": [
+        {
+          "id": 3,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Zulu",
+          "content": "Temporary production test note; safe to remove by this run.",
+          "category": "Personal",
+          "is_favorite": true,
+          "created_at": "2026-12-02T09:24:24.046Z",
+          "updated_at": "2026-12-02T09:24:25.363Z"
+        },
+        {
+          "id": 2,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Alpha edited",
+          "content": "NF-PROD-UAT-2026-12-02T09-24-10-489Z needle — edited text.\nExact preservation: café 中文 ✓.",
+          "category": "Study",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:23.762Z",
+          "updated_at": "2026-12-02T09:24:24.534Z"
+        },
+        {
+          "id": 4,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Middle",
+          "content": "Temporary production test for categories and sorting.",
+          "category": "Ideas",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:24.303Z",
+          "updated_at": "2026-12-02T09:24:24.303Z"
+        }
+      ],
+      "otherNoteCount": 0
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:13.558Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/stats",
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "totalNotes": 4,
+        "favoriteNotes": 1,
+        "categoryCount": 3,
+        "categories": {
+          "Ideas": 1,
+          "Personal": 2,
+          "Study": 1
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:13.634Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes?sort=updated&search=NF-PROD-UAT-2026-12-02T09-24-10-489Z&favorite=true",
+    "status": 200,
+    "body": {
+      "success": true,
+      "matchingTestNotes": [
+        {
+          "id": 3,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Zulu",
+          "content": "Temporary production test note; safe to remove by this run.",
+          "category": "Personal",
+          "is_favorite": true,
+          "created_at": "2026-12-02T09:24:24.046Z",
+          "updated_at": "2026-12-02T09:24:25.363Z"
+        }
+      ],
+      "otherNoteCount": 0
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:13.668Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/stats",
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "totalNotes": 4,
+        "favoriteNotes": 1,
+        "categoryCount": 3,
+        "categories": {
+          "Ideas": 1,
+          "Personal": 2,
+          "Study": 1
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:13.730Z",
+    "method": "PATCH",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/3/favorite",
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 3,
+        "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Zulu",
+        "content": "Temporary production test note; safe to remove by this run.",
+        "category": "Personal",
+        "is_favorite": false,
+        "created_at": "2026-12-02T09:24:24.046Z",
+        "updated_at": "2026-12-02T09:24:25.554Z"
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:13.743Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/stats",
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "totalNotes": 4,
+        "favoriteNotes": 0,
+        "categoryCount": 3,
+        "categories": {
+          "Ideas": 1,
+          "Personal": 2,
+          "Study": 1
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:13.746Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes?sort=updated&search=NF-PROD-UAT-2026-12-02T09-24-10-489Z&favorite=true",
+    "status": 200,
+    "body": {
+      "success": true,
+      "matchingTestNotes": [],
+      "otherNoteCount": 0
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:13.769Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes?sort=updated&search=NF-PROD-UAT-2026-12-02T09-24-10-489Z",
+    "status": 200,
+    "body": {
+      "success": true,
+      "matchingTestNotes": [
+        {
+          "id": 3,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Zulu",
+          "content": "Temporary production test note; safe to remove by this run.",
+          "category": "Personal",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:24.046Z",
+          "updated_at": "2026-12-02T09:24:25.554Z"
+        },
+        {
+          "id": 2,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Alpha edited",
+          "content": "NF-PROD-UAT-2026-12-02T09-24-10-489Z needle — edited text.\nExact preservation: café 中文 ✓.",
+          "category": "Study",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:23.762Z",
+          "updated_at": "2026-12-02T09:24:24.534Z"
+        },
+        {
+          "id": 4,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Middle",
+          "content": "Temporary production test for categories and sorting.",
+          "category": "Ideas",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:24.303Z",
+          "updated_at": "2026-12-02T09:24:24.303Z"
+        }
+      ],
+      "otherNoteCount": 0
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:13.770Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/stats",
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "totalNotes": 4,
+        "favoriteNotes": 0,
+        "categoryCount": 3,
+        "categories": {
+          "Ideas": 1,
+          "Personal": 2,
+          "Study": 1
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:13.789Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes?sort=title-asc&search=NF-PROD-UAT-2026-12-02T09-24-10-489Z",
+    "status": 200,
+    "body": {
+      "success": true,
+      "matchingTestNotes": [
+        {
+          "id": 2,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Alpha edited",
+          "content": "NF-PROD-UAT-2026-12-02T09-24-10-489Z needle — edited text.\nExact preservation: café 中文 ✓.",
+          "category": "Study",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:23.762Z",
+          "updated_at": "2026-12-02T09:24:24.534Z"
+        },
+        {
+          "id": 4,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Middle",
+          "content": "Temporary production test for categories and sorting.",
+          "category": "Ideas",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:24.303Z",
+          "updated_at": "2026-12-02T09:24:24.303Z"
+        },
+        {
+          "id": 3,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Zulu",
+          "content": "Temporary production test note; safe to remove by this run.",
+          "category": "Personal",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:24.046Z",
+          "updated_at": "2026-12-02T09:24:25.554Z"
+        }
+      ],
+      "otherNoteCount": 0
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:13.791Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/stats",
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "totalNotes": 4,
+        "favoriteNotes": 0,
+        "categoryCount": 3,
+        "categories": {
+          "Ideas": 1,
+          "Personal": 2,
+          "Study": 1
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:13.813Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/stats",
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "totalNotes": 4,
+        "favoriteNotes": 0,
+        "categoryCount": 3,
+        "categories": {
+          "Ideas": 1,
+          "Personal": 2,
+          "Study": 1
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:13.814Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes?sort=title-desc&search=NF-PROD-UAT-2026-12-02T09-24-10-489Z",
+    "status": 200,
+    "body": {
+      "success": true,
+      "matchingTestNotes": [
+        {
+          "id": 3,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Zulu",
+          "content": "Temporary production test note; safe to remove by this run.",
+          "category": "Personal",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:24.046Z",
+          "updated_at": "2026-12-02T09:24:25.554Z"
+        },
+        {
+          "id": 4,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Middle",
+          "content": "Temporary production test for categories and sorting.",
+          "category": "Ideas",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:24.303Z",
+          "updated_at": "2026-12-02T09:24:24.303Z"
+        },
+        {
+          "id": 2,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Alpha edited",
+          "content": "NF-PROD-UAT-2026-12-02T09-24-10-489Z needle — edited text.\nExact preservation: café 中文 ✓.",
+          "category": "Study",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:23.762Z",
+          "updated_at": "2026-12-02T09:24:24.534Z"
+        }
+      ],
+      "otherNoteCount": 0
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:13.834Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes?sort=oldest&search=NF-PROD-UAT-2026-12-02T09-24-10-489Z",
+    "status": 200,
+    "body": {
+      "success": true,
+      "matchingTestNotes": [
+        {
+          "id": 2,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Alpha edited",
+          "content": "NF-PROD-UAT-2026-12-02T09-24-10-489Z needle — edited text.\nExact preservation: café 中文 ✓.",
+          "category": "Study",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:23.762Z",
+          "updated_at": "2026-12-02T09:24:24.534Z"
+        },
+        {
+          "id": 3,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Zulu",
+          "content": "Temporary production test note; safe to remove by this run.",
+          "category": "Personal",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:24.046Z",
+          "updated_at": "2026-12-02T09:24:25.554Z"
+        },
+        {
+          "id": 4,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Middle",
+          "content": "Temporary production test for categories and sorting.",
+          "category": "Ideas",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:24.303Z",
+          "updated_at": "2026-12-02T09:24:24.303Z"
+        }
+      ],
+      "otherNoteCount": 0
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:13.835Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/stats",
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "totalNotes": 4,
+        "favoriteNotes": 0,
+        "categoryCount": 3,
+        "categories": {
+          "Ideas": 1,
+          "Personal": 2,
+          "Study": 1
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:13.856Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes?sort=newest&search=NF-PROD-UAT-2026-12-02T09-24-10-489Z",
+    "status": 200,
+    "body": {
+      "success": true,
+      "matchingTestNotes": [
+        {
+          "id": 4,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Middle",
+          "content": "Temporary production test for categories and sorting.",
+          "category": "Ideas",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:24.303Z",
+          "updated_at": "2026-12-02T09:24:24.303Z"
+        },
+        {
+          "id": 3,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Zulu",
+          "content": "Temporary production test note; safe to remove by this run.",
+          "category": "Personal",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:24.046Z",
+          "updated_at": "2026-12-02T09:24:25.554Z"
+        },
+        {
+          "id": 2,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Alpha edited",
+          "content": "NF-PROD-UAT-2026-12-02T09-24-10-489Z needle — edited text.\nExact preservation: café 中文 ✓.",
+          "category": "Study",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:23.762Z",
+          "updated_at": "2026-12-02T09:24:24.534Z"
+        }
+      ],
+      "otherNoteCount": 0
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:13.857Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/stats",
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "totalNotes": 4,
+        "favoriteNotes": 0,
+        "categoryCount": 3,
+        "categories": {
+          "Ideas": 1,
+          "Personal": 2,
+          "Study": 1
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:13.879Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes?sort=updated&search=NF-PROD-UAT-2026-12-02T09-24-10-489Z",
+    "status": 200,
+    "body": {
+      "success": true,
+      "matchingTestNotes": [
+        {
+          "id": 3,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Zulu",
+          "content": "Temporary production test note; safe to remove by this run.",
+          "category": "Personal",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:24.046Z",
+          "updated_at": "2026-12-02T09:24:25.554Z"
+        },
+        {
+          "id": 2,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Alpha edited",
+          "content": "NF-PROD-UAT-2026-12-02T09-24-10-489Z needle — edited text.\nExact preservation: café 中文 ✓.",
+          "category": "Study",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:23.762Z",
+          "updated_at": "2026-12-02T09:24:24.534Z"
+        },
+        {
+          "id": 4,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Middle",
+          "content": "Temporary production test for categories and sorting.",
+          "category": "Ideas",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:24.303Z",
+          "updated_at": "2026-12-02T09:24:24.303Z"
+        }
+      ],
+      "otherNoteCount": 0
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:13.882Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/stats",
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "totalNotes": 4,
+        "favoriteNotes": 0,
+        "categoryCount": 3,
+        "categories": {
+          "Ideas": 1,
+          "Personal": 2,
+          "Study": 1
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:14.319Z",
+    "method": "DELETE",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/2",
+    "status": 204,
+    "body": null
+  },
+  {
+    "at": "2026-12-02T09:24:14.329Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes?sort=updated&search=NF-PROD-UAT-2026-12-02T09-24-10-489Z",
+    "status": 200,
+    "body": {
+      "success": true,
+      "matchingTestNotes": [
+        {
+          "id": 3,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Zulu",
+          "content": "Temporary production test note; safe to remove by this run.",
+          "category": "Personal",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:24.046Z",
+          "updated_at": "2026-12-02T09:24:25.554Z"
+        },
+        {
+          "id": 4,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Middle",
+          "content": "Temporary production test for categories and sorting.",
+          "category": "Ideas",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:24.303Z",
+          "updated_at": "2026-12-02T09:24:24.303Z"
+        }
+      ],
+      "otherNoteCount": 0
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:14.333Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/stats",
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "totalNotes": 3,
+        "favoriteNotes": 0,
+        "categoryCount": 2,
+        "categories": {
+          "Ideas": 1,
+          "Personal": 2
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:16.700Z",
+    "method": "DELETE",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/3",
+    "status": 204,
+    "body": null
+  },
+  {
+    "at": "2026-12-02T09:24:16.712Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/stats",
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "totalNotes": 2,
+        "favoriteNotes": 0,
+        "categoryCount": 2,
+        "categories": {
+          "Ideas": 1,
+          "Personal": 1
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:16.712Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes?sort=updated&search=NF-PROD-UAT-2026-12-02T09-24-10-489Z",
+    "status": 200,
+    "body": {
+      "success": true,
+      "matchingTestNotes": [
+        {
+          "id": 4,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Middle",
+          "content": "Temporary production test for categories and sorting.",
+          "category": "Ideas",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:24.303Z",
+          "updated_at": "2026-12-02T09:24:24.303Z"
+        }
+      ],
+      "otherNoteCount": 0
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:16.759Z",
+    "method": "DELETE",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/4",
+    "status": 204,
+    "body": null
+  },
+  {
+    "at": "2026-12-02T09:24:16.770Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/stats",
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "totalNotes": 1,
+        "favoriteNotes": 0,
+        "categoryCount": 1,
+        "categories": {
+          "Personal": 1
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:16.773Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes?sort=updated&search=NF-PROD-UAT-2026-12-02T09-24-10-489Z",
+    "status": 200,
+    "body": {
+      "success": true,
+      "matchingTestNotes": [],
+      "otherNoteCount": 0
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:16.814Z",
+    "method": "POST",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes",
+    "status": 201,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 5,
+        "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Persistence sentinel",
+        "content": "Production persistence proof for 2026-12-02T09-24-10-489Z.\nKeep through one verified Railway restart, then remove only this test note.",
+        "category": "Uncategorized",
+        "is_favorite": false,
+        "created_at": "2026-12-02T09:24:28.636Z",
+        "updated_at": "2026-12-02T09:24:28.636Z"
+      },
+      "message": "Note created"
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:16.828Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes?sort=updated&search=NF-PROD-UAT-2026-12-02T09-24-10-489Z",
+    "status": 200,
+    "body": {
+      "success": true,
+      "matchingTestNotes": [
+        {
+          "id": 5,
+          "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Persistence sentinel",
+          "content": "Production persistence proof for 2026-12-02T09-24-10-489Z.\nKeep through one verified Railway restart, then remove only this test note.",
+          "category": "Uncategorized",
+          "is_favorite": false,
+          "created_at": "2026-12-02T09:24:28.636Z",
+          "updated_at": "2026-12-02T09:24:28.636Z"
+        }
+      ],
+      "otherNoteCount": 0
+    }
+  },
+  {
+    "at": "2026-12-02T09:24:16.828Z",
+    "method": "GET",
+    "url": "https://noteflow-server-production.up.railway.app/api/notes/stats",
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "totalNotes": 2,
+        "favoriteNotes": 0,
+        "categoryCount": 2,
+        "categories": {
+          "Personal": 1,
+          "Uncategorized": 1
+        }
+      }
+    }
+  }
+]

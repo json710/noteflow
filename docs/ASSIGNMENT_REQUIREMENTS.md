@@ -32,6 +32,6 @@ The brief encourages AI assistance but asks for transparent decision-making rath
 - Spring Boot/MySQL are recommended in one stack section, but Express and SQLite are explicitly allowed elsewhere and in that recommendation section. The selected Vue/JavaScript/Express/SQLite stack is permitted.
 - Thorough CRUD/UI testing, responsive behavior, and balancing visual ambition with working functionality are encouraged.
 
-## Project-specific delivery constraint
+## Deployment authorization and evidence
 
-The owner's finalization instruction separately says **“Do not deploy yet.”** That instruction remains active. Accordingly, this repository may be finalized and pushed, but the mandatory live-deployment requirement remains incomplete until deployment is authorized and actually verified. See [the evidence-linked checklist](SUBMISSION_READINESS.md).
+The owner lifted the earlier deployment restriction on 2 December 2026 and configured the existing Railway `noteflow-server` service. The [public HTTPS application](https://noteflow-server-production.up.railway.app) and `/api/health` returned 200, actual hosted browser tests passed, and Railway reported a successful deployment through its GitHub integration. The live-URL requirement is now satisfied. Detailed hosted persistence and access limitations are recorded separately in [the production report](PRODUCTION_TEST_REPORT.md) and [requirement checklist](SUBMISSION_READINESS.md).

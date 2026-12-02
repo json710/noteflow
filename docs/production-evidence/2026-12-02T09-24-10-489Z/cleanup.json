@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-02T09:28:14.197Z",
+  "deleted": [
+    {
+      "id": 5,
+      "result": "Deleted through UI confirmation; HTTP 204 then verified 404"
+    }
+  ],
+  "remainingTestNotes": 0,
+  "existingIdsPreserved": 1,
+  "persistenceVerification": "BLOCKED: no Railway restart or redeployment event could be verified. Sentinel removed to leave no test data."
+}

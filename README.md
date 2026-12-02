@@ -2,6 +2,8 @@
 
 A focused note-taking workspace built with Vue 3, Express, and SQLite. Capture ideas, organize notes, and find them again in a responsive light or dark interface.
 
+**[Live Demo](https://noteflow-server-production.up.railway.app)** — HTTPS app and `/api/health` verified on 2 December 2026. See [hosted test evidence](docs/PRODUCTION_TEST_REPORT.md).
+
 [UAT report](docs/UAT_REPORT.md) · [Stability evidence](docs/STABILITY_TEST_REPORT.md) · [Submission review](docs/SUBMISSION_READINESS.md) · [GitHub Actions](https://github.com/json710/noteflow/actions/workflows/ci.yml)
 
 > **Shared demo, not private storage.** There is no authentication. Anyone with access can read, modify, or delete all notes. Do not enter sensitive information.
@@ -144,7 +146,7 @@ Optional browser evidence scripts are documented in [scripts/README.md](scripts/
 - Backend-outage feedback occurs on the next request; some proxy errors have generic retry text.
 - No complete accessibility certification, cross-browser/device matrix, or long-duration production load test is claimed.
 - Docker build/volume behavior has not been executed in this environment.
-- The assignment requires deployment and a live URL. That requirement remains incomplete because deployment is on hold at the project owner's instruction. See the [requirement checklist](docs/SUBMISSION_READINESS.md).
+- Detailed Railway logs and direct volume inspection require authenticated dashboard access. Hosted restart/redeployment persistence is tracked separately in the [production report](docs/PRODUCTION_TEST_REPORT.md); local restart tests alone are not treated as hosted proof.
 
 ## Docker and deployment status
 
@@ -156,7 +158,7 @@ docker compose up --build -d
 
 Compose exposes port 3000 and stores SQLite in the `noteflow-data` volume. `docker compose down` retains the volume; `down -v` removes it. These instructions are supplied for reproducibility; Docker was unavailable for verification.
 
-**Not deployed.** No live URL or successful hosted persistence check is claimed. If hosting is later approved, use persistent storage for SQLite (the container default is `/app/data/notes.db`) and verify persistence across restarts/redeployments.
+**Deployed on Railway:** [noteflow-server-production.up.railway.app](https://noteflow-server-production.up.railway.app). The owner configured the existing `noteflow-server` service as a single Docker service with `/app/data` mounted and `DATABASE_PATH=/app/data/notes.db`. Deployment authorization was granted on 2 December 2026. The public application, health endpoint, and actual browser CRUD/filter/sort flows passed hosted testing; Railway's GitHub integration reports the deployment as successful. Detailed build/runtime logs remain inaccessible without dashboard authentication. See [production results](docs/PRODUCTION_TEST_REPORT.md) for deployment identity, persistence evidence, cleanup, and limitations.
 
 ## Project layout
 

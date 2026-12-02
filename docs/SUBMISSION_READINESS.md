@@ -1,6 +1,6 @@
 # NoteFlow — Submission Readiness
 
-Prepared on **1 December 2026**, updated against the owner's supplied assignment on **2 December 2026**. Scope: finalize the accepted application, documentation, screenshots, evidence, and GitHub publication. **No UI redesign, new product features, or deployment.**
+Prepared on **1 December 2026**, updated against the supplied assignment and hosted verification on **2 December 2026**. Deployment is now authorized on the owner's existing Railway service. **No UI redesign, new product features, or additional service.**
 
 ## Acceptance
 
@@ -8,7 +8,7 @@ Prepared on **1 December 2026**, updated against the owner's supplied assignment
 
 ## Requirement review and evidence boundaries
 
-The owner supplied the original **“Pre-Task: Simple File Management System”** brief on 2 December 2026. Its [requirements are recorded here](ASSIGNMENT_REQUIREMENTS.md). **The implementation and documentation requirements are satisfied within the evidence described below; mandatory deployment and a live URL are NOT complete.** The owner's separate “Do not deploy yet” instruction remains in effect.
+The owner supplied the original **“Pre-Task: Simple File Management System”** brief and subsequently authorized deployment on 2 December 2026. Its [requirements are recorded here](ASSIGNMENT_REQUIREMENTS.md). **Implementation, documentation, and public deployment requirements are satisfied within the evidence below.** Railway logs and hosted persistence have separate verification statuses in [the production report](PRODUCTION_TEST_REPORT.md).
 
 | Known requirement / deliverable | Evidence | Status |
 | --- | --- | --- |
@@ -24,10 +24,10 @@ The owner supplied the original **“Pre-Task: Simple File Management System”*
 | Shared Demo disclosure | TC-070; visible frontend notice and README | Verified |
 | Installation, stack, architecture, screenshots, tests, limitations | [README](../README.md), [architecture](architecture.md), [UAT](UAT_REPORT.md) | Documented |
 | README Development Process with 2–3 AI examples | [Three examples](../README.md#development-process), each with actual prompt, output, modification/verification, and rationale | Documented; no unverified human authorship claimed |
-| Docker configuration | Dockerfile and Compose exist | Supplied; Docker execution and volume lifecycle NOT VERIFIED |
-| Hosted deployment / live URL (mandatory) | Owner explicitly requested no deployment | INCOMPLETE — awaiting deployment authorization; no live URL |
+| Docker configuration (optional) | Dockerfile and Compose exist; existing service reports a successful deployment | Supplied; detailed Railway build logs and local Compose lifecycle NOT VERIFIED |
+| Hosted deployment / live URL (mandatory) | [Live app](https://noteflow-server-production.up.railway.app), health 200, production browser tests, Railway GitHub deployment status | VERIFIED publicly; detailed logs require dashboard access |
 
-The brief explicitly permits Node.js/Express and SQLite despite also recommending Spring Boot/MySQL. The chosen stack therefore complies. Fancy UI and Docker are optional; the required responsive Vue interface and CRUD remain the basis of acceptance. The project must not be presented as fully assignment-complete until an authorized deployment provides a verified live URL.
+The brief explicitly permits Node.js/Express and SQLite despite also recommending Spring Boot/MySQL. The chosen stack complies. Fancy UI and Docker are optional. The now-verified live URL satisfies the previously outstanding mandatory deliverable; evidence limitations are disclosed rather than treated as passed tests.
 
 ## Repository review
 
@@ -52,16 +52,18 @@ The [GitHub Actions workflow](https://github.com/json710/noteflow/actions/workfl
 - Same-note edits are last-save-wins; no automatic cross-tab refresh or conflict resolution.
 - No accounts, access isolation, autosave, rich-text editing, or post-delete recovery.
 - Ambiguous network failure after a committed create is not covered by an idempotency mechanism.
-- No full accessibility certification, physical-device/browser matrix, long-duration load test, Docker execution, or hosted persistence test is claimed.
-- The application remains undeployed as instructed.
+- No full accessibility certification, physical-device/browser matrix, long-duration load test, or local Docker Compose lifecycle test is claimed.
+- Railway dashboard logs and direct mount inspection remain inaccessible; see the production report for independently observed hosted behavior and persistence status.
 
 ## Submission contents
 
 - Repository: [json710/noteflow](https://github.com/json710/noteflow)
+- Live Demo: [NoteFlow on Railway](https://noteflow-server-production.up.railway.app)
+- Hosted verification: [production test report](PRODUCTION_TEST_REPORT.md)
 - Main guide: [README](../README.md)
 - Acceptance: [consolidated UAT](UAT_REPORT.md)
 - Automated evidence: [stability report](STABILITY_TEST_REPORT.md)
 - Product screenshots: [light](screenshots/light.png), [dark](screenshots/dark.png), [mobile](screenshots/mobile.png), [editor](screenshots/editor.png)
 - Verification tools: [scripts guide](../scripts/README.md)
 
-The accepted code, documentation, and evidence are ready for repository submission. **Full assignment completion remains blocked only by the mandatory deployment/live-URL deliverable**, currently deferred by explicit owner instruction. Docker execution remains an unverified optional bonus, not a claimed deployment result.
+The mandatory assignment deliverables now include a verified live application. Final handoff must retain the exact final-commit CI result and the hosted persistence status from the production report; no inaccessible check is silently marked passed.

@@ -106,8 +106,8 @@ Every case below has the same evidence source: the project owner's explicit appr
 - Standard finalization gates are `npm run lint`, `npm test`, and `npm run build`.
 - [CI](https://github.com/json710/noteflow/actions/workflows/ci.yml) repeats installation and standard gates on Node 22. See the exact final commit's run, not an earlier commit's badge, for submission CI status.
 - Screenshot sample notes are synthetic browser-only data and are **not** acceptance evidence for manual cases.
-- No deployment was authorized or performed.
+- Those UAT runs preceded deployment. The owner subsequently authorized Railway deployment on 2 December 2026; see [additional hosted verification](PRODUCTION_TEST_REPORT.md). Local UAT evidence is not relabeled as production evidence.
 
 ## Scope limitations
 
-User-confirmed UAT acceptance is not a substitute for assignment traceability. The owner supplied the original brief on 2 December 2026; its [requirement review](SUBMISSION_READINESS.md) identifies deployment and a live URL as mandatory but still deferred under the owner's no-deployment instruction. The individual manual test definitions remain unavailable. Docker execution, hosted persistence, full accessibility certification, other browser engines, and long-duration/high-concurrency behavior remain unverified.
+User-confirmed UAT acceptance is not a substitute for assignment traceability. The supplied brief's mandatory deployment/live-URL requirement is now supported by separate [hosted test evidence](PRODUCTION_TEST_REPORT.md). Individual manual test definitions remain unavailable. Local Compose execution, full accessibility certification, other browser engines, and long-duration/high-concurrency behavior remain unverified; hosted persistence is reported separately.

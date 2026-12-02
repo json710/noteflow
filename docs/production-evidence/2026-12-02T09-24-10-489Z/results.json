@@ -1,0 +1,83 @@
+{
+  "run": "2026-12-02T09-24-10-489Z",
+  "base": "https://noteflow-server-production.up.railway.app",
+  "prefix": "NF-PROD-UAT-2026-12-02T09-24-10-489Z",
+  "browser": "158.0.4370.45",
+  "checks": [
+    {
+      "name": "Public HTTPS page and health",
+      "status": "PASS",
+      "httpStatus": 200,
+      "certificateValidation": "Enabled"
+    },
+    {
+      "name": "Create, read, update",
+      "status": "PASS",
+      "createdIds": [
+        2,
+        3,
+        4
+      ],
+      "updatedId": 2
+    },
+    {
+      "name": "Title/content search, category, favorite and unfavorite filters",
+      "status": "PASS"
+    },
+    {
+      "name": "All five sort orders",
+      "status": "PASS"
+    },
+    {
+      "name": "Light/dark, list/grid, tablet/mobile overflow and navigation",
+      "status": "PASS",
+      "viewports": [
+        "1440x1000",
+        "768x1024",
+        "390x844"
+      ]
+    },
+    {
+      "name": "Delete confirmation, cancel, confirmed deletion",
+      "status": "PASS",
+      "deletedIds": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "Browser console and API responses",
+      "status": "PASS",
+      "pageErrors": 0,
+      "unexpectedConsoleErrors": 0,
+      "apiErrors": 0
+    },
+    {
+      "name": "Pre-existing note safety",
+      "status": "PASS",
+      "existingIdsPreserved": 1
+    }
+  ],
+  "sentinel": {
+    "id": 5,
+    "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Persistence sentinel",
+    "content": "Production persistence proof for 2026-12-02T09-24-10-489Z.\nKeep through one verified Railway restart, then remove only this test note.",
+    "category": "Uncategorized",
+    "is_favorite": false,
+    "created_at": "2026-12-02T09:24:28.636Z",
+    "updated_at": "2026-12-02T09:24:28.636Z"
+  },
+  "remainingOwnedNotes": [
+    {
+      "id": 5,
+      "title": "NF-PROD-UAT-2026-12-02T09-24-10-489Z Persistence sentinel",
+      "content": "Production persistence proof for 2026-12-02T09-24-10-489Z.\nKeep through one verified Railway restart, then remove only this test note.",
+      "category": "Uncategorized",
+      "is_favorite": false,
+      "created_at": "2026-12-02T09:24:28.636Z",
+      "updated_at": "2026-12-02T09:24:28.636Z"
+    }
+  ],
+  "persistenceStatus": "BLOCKED pending confirmed Railway restart/redeployment"
+}

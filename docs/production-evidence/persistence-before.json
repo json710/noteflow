@@ -1,0 +1,64 @@
+{
+  "at": "2026-12-02T09:31:40.712Z",
+  "base": "https://noteflow-server-production.up.railway.app",
+  "prefix": "NF-PERSIST-2026-12-02T09-31-40-081Z",
+  "note": {
+    "id": 6,
+    "title": "NF-PERSIST-2026-12-02T09-31-40-081Z temporary persistence proof",
+    "content": "This temporary note must survive the next Railway deployment.\nExact Unicode content: café 中文 ✓.\nRemove only this note after verification.",
+    "category": "Uncategorized",
+    "is_favorite": false,
+    "created_at": "2026-12-02T09:31:52.252Z",
+    "updated_at": "2026-12-02T09:31:52.252Z"
+  },
+  "priorDeployment": {
+    "id": 8221558201,
+    "sha": "45700e77200712437c1aa93d8f88c21d3b0e79de",
+    "environment": "shimmering-caring / production",
+    "created_at": "2026-12-02T09:14:53Z",
+    "statuses": [
+      {
+        "id": 23688887693,
+        "state": "success",
+        "created_at": "2026-12-02T09:18:57Z",
+        "creator": "railway-app[bot]"
+      },
+      {
+        "id": 23688884456,
+        "state": "success",
+        "created_at": "2026-12-02T09:18:54Z",
+        "creator": "railway-app[bot]"
+      },
+      {
+        "id": 23688840402,
+        "state": "in_progress",
+        "created_at": "2026-12-02T09:18:18Z",
+        "creator": "railway-app[bot]"
+      },
+      {
+        "id": 23688681114,
+        "state": "failure",
+        "created_at": "2026-12-02T09:16:20Z",
+        "creator": "railway-app[bot]"
+      },
+      {
+        "id": 23688676796,
+        "state": "success",
+        "created_at": "2026-12-02T09:16:16Z",
+        "creator": "railway-app[bot]"
+      },
+      {
+        "id": 23688663154,
+        "state": "success",
+        "created_at": "2026-12-02T09:16:05Z",
+        "creator": "railway-app[bot]"
+      },
+      {
+        "id": 23688577772,
+        "state": "in_progress",
+        "created_at": "2026-12-02T09:14:54Z",
+        "creator": "railway-app[bot]"
+      }
+    ]
+  }
+}
